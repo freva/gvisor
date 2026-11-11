@@ -69,6 +69,12 @@ func hostInetFilters(allowRawSockets bool) seccomp.SyscallRules {
 				seccomp.NonNegativeFD{},
 				seccomp.EqualTo(unix.SIOCGIFNETMASK),
 			},
+			// hostinet forwards SIOCGIFTXQLEN to the host socket. Netstack
+			// answers it without a host ioctl. The FD must be valid.
+			seccomp.PerArg{
+				seccomp.NonNegativeFD{},
+				seccomp.EqualTo(unix.SIOCGIFTXQLEN),
+			},
 			seccomp.PerArg{
 				seccomp.NonNegativeFD{},
 				seccomp.EqualTo(unix.TIOCOUTQ),
